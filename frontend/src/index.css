@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 245 245 248;
+    --surface: 255 255 255;
+    --elevated: 250 250 252;
+    --line: 24 24 40;
+    --fg: 17 17 24;
+    --muted: 99 99 115;
+    --accent: 124 77 255;
+    --accent2: 59 130 246;
+    --success: 22 163 74;
+    --danger: 225 29 72;
+    --warning: 217 119 6;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 8 8 11;
+    --surface: 20 20 26;
+    --elevated: 28 28 36;
+    --line: 255 255 255;
+    --fg: 240 240 245;
+    --muted: 148 148 163;
+    --accent: 139 92 246;
+    --accent2: 96 165 250;
+    --success: 52 211 153;
+    --danger: 251 113 133;
+    --warning: 251 191 36;
+    color-scheme: dark;
+  }
+
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'tnum' 0;
+    min-height: 100vh;
+  }
+  body::before {
+    /* soft ambient glow behind the glass */
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, rgb(var(--accent) / 0.13), transparent 60%),
+      radial-gradient(50rem 35rem at -10% 110%, rgb(var(--accent2) / 0.10), transparent 60%);
+  }
+  ::selection { background: rgb(var(--accent) / 0.35); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.15) transparent; }
+  input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: pointer; }
+  .dark input[type='date']::-webkit-calendar-picker-indicator { filter: invert(1); }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-line/[0.08] bg-surface/70 shadow-glass backdrop-blur-xl;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-0;
+  }
+}
