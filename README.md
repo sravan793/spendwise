@@ -1,5 +1,7 @@
 # SpendWise
 
+**Live demo:** https://spendwise-5gea.onrender.com (free tier, first load after idle can take about a minute)
+
 A full-stack personal finance tracker: log income and expenses, organise them into categories, set monthly
 budgets, and see where your money goes through a dashboard, analytics and CSV exports.
 
