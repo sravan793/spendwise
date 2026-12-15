@@ -41,8 +41,15 @@ Newton School of Technology). It's a learning project, not a production banking 
 
 ## Screenshots
 
-> _Screenshots will be added here._ To generate your own, run the app, then seed the demo account
-> (`python -m scripts.seed_demo`, see below) and capture the dashboard, transactions, budgets and analytics pages.
+Captured from a local run with the demo-only seed data.
+
+| Dashboard (dark) | Dashboard (light) |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Dashboard light](docs/screenshots/dashboard-light.png) |
+| Transactions | Budgets |
+| ![Transactions](docs/screenshots/transactions.png) | ![Budgets](docs/screenshots/budgets.png) |
+| Analytics | Mobile |
+| ![Analytics](docs/screenshots/analytics.png) | ![Mobile](docs/screenshots/mobile.png) |
 
 ## Project structure
 
