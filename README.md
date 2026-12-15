@@ -214,3 +214,7 @@ See **[docs/API.md](docs/API.md)** for every endpoint, or run the backend and op
 ## License
 
 [MIT](LICENSE) © 2026 Sravan Samudrala
+
+## Deploy (single service)
+
+The root `Dockerfile` builds the React app and serves it from FastAPI, so the API and the UI share one origin and the refresh cookie works without cross-site settings. `render.yaml` deploys it on Render's free plan; set `DATABASE_URL` to any PostgreSQL database (for example a free Neon database). Migrations run on start.

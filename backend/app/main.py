@@ -1,8 +1,11 @@
 import logging
+import os
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError
 
 from app.api.router import api_router
@@ -47,6 +50,23 @@ def create_app() -> FastAPI:
         return JSONResponse(status_code=500, content={"detail": "Something went wrong on our side"})
 
     app.include_router(api_router)
+
+    # Optional single-service deploy: serve the built React app from the same origin.
+    static_dir = os.getenv("STATIC_DIR")
+    if static_dir and Path(static_dir, "index.html").is_file():
+        root = Path(static_dir).resolve()
+        if (root / "assets").is_dir():
+            app.mount("/assets", StaticFiles(directory=root / "assets"), name="assets")
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        async def spa(full_path: str) -> FileResponse:
+            if full_path.startswith("api/"):
+                return JSONResponse(status_code=404, content={"detail": "Not found"})  # type: ignore[return-value]
+            candidate = (root / full_path).resolve()
+            if full_path and candidate.is_file() and root in candidate.parents:
+                return FileResponse(candidate)
+            return FileResponse(root / "index.html")
+
     return app
 
 
